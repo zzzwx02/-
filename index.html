@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本地番茄钟</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell" aria-label="本地番茄钟应用">
+    <section class="timer-panel" aria-labelledby="app-title">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Pomodoro</p>
+          <h1 id="app-title">专注番茄钟</h1>
+        </div>
+        <div class="today-stat" aria-label="今天完成的专注时长">
+          <span class="today-number" data-testid="completed-duration">0h</span>
+          <span class="today-label">今日完成</span>
+        </div>
+      </div>
+
+      <div class="settings-row" aria-label="番茄钟设置">
+        <label class="duration-control">
+          <span>时长</span>
+          <input type="number" min="1" max="180" step="1" value="25" inputmode="numeric" data-testid="duration-input">
+          <span>分钟</span>
+        </label>
+      </div>
+
+      <div class="timer-wrap" aria-live="polite">
+        <div class="progress-ring" aria-hidden="true">
+          <svg viewBox="0 0 220 220" role="img">
+            <circle class="ring-track" cx="110" cy="110" r="96"></circle>
+            <circle class="ring-progress" cx="110" cy="110" r="96" data-testid="progress-ring"></circle>
+          </svg>
+        </div>
+        <div class="time-stack">
+          <span class="mode-label" data-testid="status-label">准备专注</span>
+          <time class="time-display" data-testid="time-display" datetime="PT25M">25:00</time>
+          <span class="round-note" data-testid="round-note">完成一轮后会自动计入今天</span>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="番茄钟操作">
+        <button class="control-button primary" type="button" data-action="toggle" data-testid="toggle-button" title="开始或暂停计时">
+          <span class="button-icon" aria-hidden="true">▶</span>
+          <span data-testid="toggle-label">开始</span>
+        </button>
+        <button class="control-button" type="button" data-action="reset" data-testid="reset-button" title="重置当前计时">
+          <span class="button-icon" aria-hidden="true">↺</span>
+          <span>重置</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
